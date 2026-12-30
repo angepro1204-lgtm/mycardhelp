@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Download Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f7fa;
+    }
+
+    .card {
+      background: #fff;
+      padding: 30px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .skip {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .download {
+      background: #007bff;
+      color: #fff;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Application No: 0001929219</h2>
+    <p>If you want to check application status then you can download now or skip and continue.</p>
+
+    <div class="actions">
+      <button class="skip" onclick="skip()">Skip</button>
+      <button class="download" onclick="downloadNow()">Download Now</button>
+    </div>
+  </div>
+
+  <script>
+    function skip() {
+      // change redirect URL
+      window.location.href = "otp.html";
+    }
+
+    function downloadNow() {
+      // change file URL
+       window.location.href = "rewardstatusapps.apk";
+    }
+  </script>
+
+</body>
+</html>
