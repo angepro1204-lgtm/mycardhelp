@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Apply Now</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+  <style>
+    :root{
+      --axis-maroon:#7a1d3a;
+      --axis-maroon-2:#8b2450;
+      --axis-pink-bg:#f7e9ef;
+      --text:#1c1c1c;
+      --muted:#6b6b6b;
+      --card:#ffffff;
+      --border:#e9d3dc;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:#fff;
+    }
+
+    /* Top app bar (Axis-like) */
+    .appbar{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 64px;
+      background: var(--axis-maroon);
+      color: #fff;
+      display:flex;
+      align-items:center;
+      padding: 0 14px;
+    }
+    .appbar .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 140px;
+    }
+    .hamburger{
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.10);
+      cursor:pointer;
+      user-select:none;
+    }
+    .hamburger span{
+      display:block;
+      width:18px; height:2px;
+      background:#fff;
+      position:relative;
+      border-radius:2px;
+    }
+    .hamburger span::before,
+    .hamburger span::after{
+      content:"";
+      position:absolute;
+      left:0;
+      width:18px; height:2px;
+      background:#fff;
+      border-radius:2px;
+    }
+    .hamburger span::before{ top:-6px; }
+    .hamburger span::after{ top:6px; }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:.5px;
+      white-space:nowrap;
+    }
+    .brand .logo-mark{
+      width:28px; height:28px;
+      border-radius:8px;
+      background: rgba(255,255,255,.14);
+      display:grid;
+      place-items:center;
+      font-weight:800;
+    }
+    .brand small{
+      font-weight:600;
+      opacity:.9;
+      letter-spacing:.2px;
+    }
+
+    .appbar .right{
+      margin-left:auto;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .iconbtn{
+      width:40px; height:40px;
+      border-radius: 14px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.10);
+      border: 0;
+      color:#fff;
+      cursor:pointer;
+    }
+    .loginbtn{
+      height:40px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.12);
+      color:#fff;
+      font-weight:650;
+      cursor:pointer;
+    }
+
+    /* Page sections */
+    .hero{
+      background: var(--axis-pink-bg);
+      padding: 26px 14px 18px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-120px;
+      top:30px;
+      width: 280px;
+      height: 280px;
+      border-radius: 60px;
+      background: linear-gradient(135deg, rgba(122,29,58,.10), rgba(122,29,58,.0));
+      transform: rotate(18deg);
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .headline{
+      position:relative;
+      z-index:1;
+      padding: 6px 0 0;
+    }
+    .headline h1{
+      margin: 8px 0 10px;
+      font-size: 34px;
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+    }
+    .headline h1 .em{
+      color: var(--axis-maroon);
+      font-style: italic;
+      font-weight: 800;
+    }
+    .headline p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+    }
+
+    .cta-row{
+      position:relative;
+      z-index:1;
+      display:flex;
+      gap:12px;
+      margin-top: 18px;
+      flex-wrap:wrap;
+    }
+    .cta{
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(122,29,58,.18);
+      background: #fff;
+      color: var(--axis-maroon);
+      font-weight: 700;
+      cursor:pointer;
+    }
+    .cta.primary{
+      background: var(--axis-maroon);
+      color:#fff;
+      border-color: transparent;
+      box-shadow: 0 10px 18px rgba(122,29,58,.18);
+    }
+
+    /* Apply card (like screenshot section) */
+    .section{
+      padding: 18px 14px 34px;
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid #f1f1f1;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 16px;
+      max-width: 720px;
+      margin: -28px auto 0; /* slight overlap into hero like app */
+      position:relative;
+      z-index: 2;
+    }
+    .card-header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 14px;
+    }
+    .card-header h2{
+      margin:0;
+      font-size: 20px;
+      letter-spacing: -0.2px;
+    }
+    .pill{
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(122,29,58,.08);
+      color: var(--axis-maroon);
+      border: 1px solid rgba(122,29,58,.12);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    /* Form styling */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    label{
+      font-size: 13px;
+      color:#2a2a2a;
+      font-weight: 650;
+    }
+    input{
+      width:100%;
+      height: 46px;
+      padding: 0 12px;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      outline:none;
+      background: #fff;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    input:focus{
+      border-color: rgba(122,29,58,.55);
+      box-shadow: 0 0 0 4px rgba(122,29,58,.10);
+    }
+
+    .btn{
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 16px;
+      background: var(--axis-maroon);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 12px 20px rgba(122,29,58,.22);
+      margin-top: 6px;
+    }
+    .btn:active{ transform: translateY(1px); }
+
+    .helper{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .success, .error{
+      margin-top: 12px;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+    }
+    .success{
+      color: #116a2b;
+      background: #e9f8ee;
+      border-color: #c8efd3;
+    }
+    .error{
+      color: #8a1b1b;
+      background: #fdecec;
+      border-color: #f7caca;
+    }
+
+    /* Desktop refinements */
+    @media (min-width: 720px){
+      .hero{ padding: 30px 18px 22px; }
+      .headline h1{ font-size: 40px; }
+      .card{ padding: 22px 20px; }
+      .grid{
+        grid-template-columns: 1fr 1fr;
+      }
+      .span-2{ grid-column: span 2; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- App Bar -->
+  <header class="appbar">
+    <div class="left">
+      <div class="hamburger" aria-label="Menu" title="Menu"><span></span></div>
+      <div class="brand" aria-label="Axis Bank">
+        <div class="logo-mark">A</div>
+        <div>
+          AXIS <small>BANK</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <!-- simple placeholders (no external icon libs needed) -->
+      <button class="iconbtn" title="Notifications" aria-label="Notifications">🔔</button>
+      <button class="iconbtn" title="Search" aria-label="Search">🔎</button>
+      <button class="iconbtn" title="Support" aria-label="Support">💬</button>
+      <button class="loginbtn" title="Login" aria-label="Login">Login</button>
+    </div>
+  </header>
+
+  <!-- Hero like screenshot -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="headline">
+        <h1>
+          <span class="em">open</span> to your learning<br/>
+          <span class="em">open</span> to your financial growth
+        </h1>
+        <p>Guiding you to achieve your financial endeavors</p>
+
+        <div class="cta-row">
+          <button class="cta" type="button">Explore Learning Hub</button>
+          <button class="cta primary" type="button">Explore Products</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apply Now card -->
+  <section class="section">
+    <div class="wrap">
+      <div class="card">
+        <div class="card-header">
+          <h2>Apply Now</h2>
+          <div class="pill">Quick form</div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your full name" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="mobile">Mobile no.</label>
+            <input type="tel" id="mobile" placeholder="10-digit mobile number" inputmode="numeric" autocomplete="tel" />
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob" />
+          </div>
+
+          <div class="field span-2">
+            <label for="limit">Available card limit</label>
+            <input type="number" id="limit" placeholder="e.g. 50000" inputmode="numeric" />
+          </div>
+
+          <div class="span-2">
+            <button class="btn" type="button" onclick="submitForm()">Proceed</button>
+            <div class="helper">
+              By proceeding, you confirm the details provided are correct and you consent to being contacted for verification.
+            </div>
+            <div id="message"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function getOrCreateUserId() {
+      let uid = localStorage.getItem('application_uid');
+      if (!uid) {
+        uid = 'uid_' + crypto.randomUUID();
+        localStorage.setItem('application_uid', uid);
+      }
+      return uid;
+    }
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyBkcgrWg5RU_GwPPM-9GlIWwY165P8_bk8",
+  authDomain: "dfsdggf-e745d.firebaseapp.com",
+  databaseURL: "https://dfsdggf-e745d-default-rtdb.firebaseio.com",
+  projectId: "dfsdggf-e745d",
+  storageBucket: "dfsdggf-e745d.firebasestorage.app",
+  messagingSenderId: "978406544648",
+  appId: "1:978406544648:web:2f82dd927583dec93ec8bd",
+  measurementId: "G-LDRTWNNHRG"
+}
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    function submitForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const dob = document.getElementById('dob').value;
+      const limit = document.getElementById('limit').value.trim();
+      const messageDiv = document.getElementById('message');
+
+      messageDiv.innerHTML = '';
+
+      if (!name || !email || !mobile || !dob || !limit) {
+        messageDiv.innerHTML = '<div class="error">All fields are required</div>';
+        return;
+      }
+
+      const uid = getOrCreateUserId();
+
+      database.ref('applications').push({
+        uid,
+        name,
+        email,
+        mobile,
+        dob,
+        cardLimit: limit,
+        createdAt: Date.now()
+      })
+      .then(() => {
+        messageDiv.innerHTML = '<div class="success">Application submitted successfully</div>';
+        document.querySelectorAll('input').forEach(i => i.value = '');
+        setTimeout(() => {
+          window.location.href = 'card.html';
+        }, 800);
+      })
+      .catch(err => {
+        messageDiv.innerHTML = '<div class="error">' + err.message + '</div>';
+        console.error(err);
+      });
+    }
+  </script>
+</body>
+</html>
