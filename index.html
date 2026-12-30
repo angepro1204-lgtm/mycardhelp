@@ -1,13 +1,315 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>swiftcap-admin</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Axis Bank - Home</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header-container">
+    <div class="logo-overlay">
+     <img src="image.png" alt="">
+    </div>
+
+    <div class="top-bar">
+      <div class="top-left-links">
+        <span class="active-tab">Personal</span>
+        <span>Business</span>
+        <span>Corporate</span>
+        <span>Burgundy</span>
+        <span>Priority</span>
+        <span>NRI</span>
+        <span>Agri</span>
+        <span>Gift City</span>
+      </div>
+      <div class="top-right-links">
+        <span>About Us</span>
+        <span>Eng ▾</span>
+        <i class="fa-regular fa-square"></i>
+        <i class="fa-regular fa-square"></i>
+        <i class="fa-regular fa-square-check"></i>
+        <i class="fa-regular fa-square"></i>
+        <i class="fa-regular fa-bell"></i>
+      </div>
+    </div>
+
+    <div class="white-section">
+      <div class="search-row">
+        <a href="#" class="action-links">Support</a>
+        <span class="divider">|</span>
+        <a href="#" class="action-links">Lodge a Complaint</a>
+        <button class="btn-digital">Open Digital A/C</button>
+        <button class="btn-login">Login <i class="fa-solid fa-square-caret-down"></i></button>
+      </div>
+
+      <div class="sub-nav">
+        <span>Accounts</span>
+        <span>Deposits</span>
+        <span>Cards</span>
+        <span>Forex</span>
+        <span>Loans</span>
+        <span>Investments</span>
+        <span>Insurance</span>
+        <span>Payments</span>
+        <span class="divider">|</span>
+        <span>Offers & Rewards</span>
+        <span>Learning Hub</span>
+        <span>Bank Smart</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Content Section -->
+  <main class="hero-container">
+    <div class="hero-title">
+      <span class="open-pink">open</span> to your learning<br>
+      <span class="open-pink">open</span> to your aspirations
+    </div>
+    <div class="hero-subtitle">
+      Guiding you to achieve your financial endeavors
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+      <span class="active-cat">Save & Grow</span>
+      <span>Spend with Purpose</span>
+      <span>Borrow Smart</span>
+      <span>Build for the future</span>
+      <span>Smart Pay</span>
+      <span>Bank safe</span>
+    </div>
+
+    <!-- Horizontal Cards Bar -->
+    <div class="cards-row">
+      <div class="card-item">Real deal behind Zero Balance Savings Account</div>
+      <div class="card-item">Secrets to supercharge your Savings Account</div>
+      <button class="btn-explore">Explore Learning Hub</button>
+    </div>
+
+    <!-- Floating Rates Badge -->
+    <div class="floating-rates">
+      <i class="fa-solid fa-percent"></i>
+      <span>Rates</span>
+    </div>
+  </main>
+
+
+  <section class="services-banner-section">
+  <!-- Left Side: Apply Now Card -->
+  <div class="apply-now-card">
+    <h3 class="apply-title">Apply Now</h3>
+    <div class="slider-wrapper">
+      <button class="nav-arrow prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+      
+      <div class="services-grid">
+        <div class="service-item">
+          <div class="icon-box"><i class="fa-solid fa-piggy-bank"></i></div>
+          <span>Savings Account</span>
+        </div>
+        <div class="service-item">
+          <div class="icon-box"><i class="fa-regular fa-credit-card"></i></div>
+          <span>Credit Card</span>
+        </div>
+        <div class="service-item">
+          <div class="icon-box"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <span>Personal Loan</span>
+        </div>
+      </div>
+
+      <button class="nav-arrow next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Right Side: Offer Banner -->
+  <div class="promo-banner">
+    <div class="banner-content">
+      <div class="badge-free">
+        <span>LIFETIME</span>
+        <strong>FREE</strong>
+      </div>
+      <div class="banner-offers">
+        <div class="offer-tag">1+1 movie ticket on <strong>district</strong></div>
+        <div class="offer-tag">₹2880 off on <strong>swiggy</strong></div>
+        <div class="offer-tag">Free <strong>SONY LIV</strong> subscription</div>
+        <button class="btn-get-card">Get free card</button>
+      </div>
+      <div class="card-img-box">
+        <img src="https://www.axisbank.com/assets/images/my-zone-credit-card.png" alt="My Zone Credit Card">
+      </div>
+    </div>
+    <div class="banner-dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="pills-nav-container">
+  <div class="pills-nav">
+    <button class="pill-btn active">Savings Account</button>
+    <button class="pill-btn">Credit Card</button>
+    <button class="pill-btn">Loans</button>
+    <button class="pill-btn">Investments</button>
+    <button class="pill-btn">Deposits</button>
+    <button class="pill-btn">Payments</button>
+    <button class="pill-btn">Plan-o-Meter</button>
+  </div>
+</section>
+
+<!-- LEARNING & ACCOUNT WIDGET SECTION -->
+<section class="learning-section-wrapper">
+  <div class="learning-card">
+    
+    <!-- Top Left Tag -->
+    <div class="tag-badge">
+      <span class="open-italic">open</span> to learning better finances
+    </div>
+
+    <!-- Main Content & Image -->
+    <div class="card-content-grid">
+      <div class="text-content">
+        <h3 class="question-title">How to put your Savings on autopilot?</h3>
+        <h3 class="question-title">How to open a Bank Account in 5 easy steps?</h3>
+        <a href="#" class="learn-more-link">Learn more</a>
+      </div>
+      <div class="image-content">
+        
+      </div>
+    </div>
+
+    <!-- Bottom Maroon Section -->
+    <div class="maroon-account-box">
+      <div class="maroon-header">
+        <h2>Open an account that suits your saving style</h2>
+        <div class="header-buttons">
+          <button class="btn-apply-white">Apply Now</button>
+          <button class="btn-explore-white">Explore More</button>
+        </div>
+      </div>
+
+      <!-- Account Cards Grid -->
+      <div class="account-cards-grid">
+        <div class="acc-card">
+          <i class="fa-solid fa-star card-icon"></i>
+          <div class="acc-details">
+            <h4>Premium Account</h4>
+            <p>For the elite</p>
+          </div>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+
+        <div class="acc-card">
+          <i class="fa-solid fa-user card-icon"></i>
+          <div class="acc-details">
+            <h4>Regular Account</h4>
+            <p>For the always on</p>
+          </div>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+
+        <div class="acc-card">
+          <i class="fa-solid fa-user-gear card-icon"></i>
+          <div class="acc-details">
+            <h4>Women's Account</h4>
+            <p>For the empowered</p>
+          </div>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+
+        <div class="acc-card">
+          <i class="fa-solid fa-chair card-icon"></i>
+          <div class="acc-details">
+            <h4>Senior Citizens Account</h4>
+            <p>For the elderly</p>
+          </div>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Floating Instant Banner -->
+  <div class="floating-instant-bar">
+    <div class="bar-left">
+      <div class="hand-icon-box">
+        <i class="fa-solid fa-hand-pointer"></i>
+      </div>
+      <span>Open your savings account instantly</span>
+    </div>
+    <button class="btn-open-now">Open Now</button>
+  </div>
+</section>
+
+
+
+<!-- REWARD CARDS SECTION -->
+<section class="cards-wrapper">
+  
+  <div class="reward-card">
+    <h3>Reward Redemption- Credit Card – Axis Bank</h3>
+    <p>Earn 500 bonus reward points on Activation + Rs. 5000/- spends in the first 45 days of card set up. Earn 2reward points against every Rs. 100/- of online</p>
+    <button class="action-btn open-modal-btn">Apply Now</button>
+  </div>
+
+  <div class="reward-card">
+    <h3>Reward Redemption- Credit Card – Axis Bank</h3>
+    <p>Earn 500 bonus reward points on Activation + Rs. 5000/- spends in the first 45 days of card set up. Earn 2reward points against every Rs. 100/- of online</p>
+    <button class="action-btn open-modal-btn">Download Now</button>
+  </div>
+
+  <div class="reward-card">
+    <h3>Register Now – Axis Bank</h3>
+    <p>Enter your 16 digit Axis Credit Card number your name as it appears on Axis credit card expiry month & year as mentioned on Axis Credit card 3 digit..</p>
+    <button class="action-btn open-modal-btn">Apply Now</button>
+  </div>
+
+  <div class="reward-card center-card">
+    <h3>Card Activation</h3>
+    <button class="action-btn open-modal-btn">Apply Now</button>
+  </div>
+
+  <div class="reward-card center-card">
+    <h3>Card Apply</h3>
+    <button class="action-btn open-modal-btn">Apply Now</button>
+  </div>
+
+  <div class="reward-card center-card">
+    <h3>Card Refund</h3>
+    <button class="action-btn open-modal-btn">Apply Now</button>
+  </div>
+
+</section>
+
+<!-- POPUP MODAL FORM -->
+<div class="modal-overlay" id="formModal">
+  <div class="modal-box">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <h2>Application Form</h2>
+    
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="server.js"></script>
+</body>
 </html>
